@@ -1,0 +1,294 @@
+{
+	"info": {
+		"_postman_id": "5d909918-9484-40b8-9077-ac6c50ee1f01",
+		"name": "API_PRODUCTOS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46205056"
+	},
+	"item": [
+		{
+			"name": "Obtener los Productos y la cantidad disponibles",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let jsonData = pm.response.json();\r",
+							"\r",
+							"let arr = Array.isArray(jsonData) ? jsonData : (jsonData.productos || jsonData.data || []);\r",
+							"\r",
+							"pm.test(\"Respuesta es array o contiene lista de productos\", () => {\r",
+							"    pm.expect(arr).to.be.an(\"array\");\r",
+							"});\r",
+							"\r",
+							"pm.collectionVariables.set(\"CANTIDAD_PRODUCTOS\", arr.length);\r",
+							"console.log(\"CANTIDAD_PRODUCTOS =\", arr.length);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/productos/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"productos",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Agregar Producto",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Codigo de estado es 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Respuesta contiene un objeto json con atributo precio de tipo number\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.precio).to.be.a(\"number\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"codigo\": 95,\r\n    \"nombre\": \"Gorra\",\r\n    \"precio\": 399000,\r\n    \"categoria\": \"Ropa\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/productos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"productos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Prueba de tiempo Respuesta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response time is less tan 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/productos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"productos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar un Producto",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let jsonData = pm.response.json();\r",
+							"\r",
+							"pm.test(\"La respuesta contiene el atributo producto\", function () {\r",
+							"    pm.expect(jsonData).to.have.property(\"producto\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"El atributo producto es un objeto\", function () {\r",
+							"    pm.expect(jsonData.producto).to.be.an(\"object\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nombre\": \"Audifonos Pro\",\r\n  \"precio\": 85000,\r\n  \"categoria\": \"Accesorios\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/productos/690e4da1a4ded32ca256834f",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"productos",
+						"690e4da1a4ded32ca256834f"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un producto y Actualizacion de la cantidad disponibles",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let jsonData = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Producto eliminado correctamente\", function () {\r",
+							"    pm.expect(jsonData).to.have.property(\"mensaje\", \"Producto Eliminado\");\r",
+							"});\r",
+							"\r",
+							"let cantidad = parseInt(pm.collectionVariables.get(\"CANTIDAD_PRODUCTOS\"));\r",
+							"pm.collectionVariables.set(\"CANTIDAD_PRODUCTOS\", cantidad - 1);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/productos/690e4da1a4ded32ca256834f",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"productos",
+						"690e4da1a4ded32ca256834f"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "URL_BASE",
+			"value": "http://localhost:3000/api/productos"
+		},
+		{
+			"key": "ID_PRODUCTO",
+			"value": "690e4da1a4ded32ca256834f"
+		},
+		{
+			"key": "CANTIDAD_PRODUCTOS",
+			"value": ""
+		}
+	]
+}
